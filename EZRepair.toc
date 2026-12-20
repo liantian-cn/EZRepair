@@ -1,4 +1,4 @@
-## Interface: 120107
+## Interface: 16001, 16002, 120107, 120200
 ## Title: |cFFFF9900E|r|cFF00E5FFZ|r |cFF9A9F9D|||r |cFFDD88FE自动修理|r
 ## Category: EZ
 ## IconTexture: Interface\Icons\Trade_BlackSmithing

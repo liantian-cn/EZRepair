@@ -13,16 +13,21 @@ function CreateFrame()
     return frame
 end
 
+local title = "|cFFFF9900EZ|r || 自动修理"
+C_AddOns = { GetAddOnMetadata = function(addon, key)
+    assert(addon == "EZRepair" and key == "Title")
+    return title
+end }
 Settings = {
     VarType = { Boolean = "boolean" },
     RegisterVerticalLayoutCategory = function(name) return name end,
     RegisterProxySetting = function(category, key, kind, label, default, get, set)
-        assert(category == "EZRepair" and key:match("^EZREPAIR_"))
+        assert(category == (title or "EZRepair") and key:match("^EZREPAIR_"))
         assert(kind == "boolean" and default == true)
         return { label = label, get = get, set = set }
     end,
     CreateCheckbox = function(_, setting) options[setting.label] = setting end,
-    RegisterAddOnCategory = function(category) assert(category == "EZRepair") end,
+    RegisterAddOnCategory = function(category) assert(category == (title or "EZRepair")) end,
 }
 function CanMerchantRepair() return merchant end
 function GetRepairAllCost() return cost, repairable end
@@ -57,6 +62,7 @@ local function loadAddon()
 end
 
 local prefer, show = loadAddon()
+title = nil
 assert(prefer.get() and show.get())
 prefer.set(false)
 show.set(false)
