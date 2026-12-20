@@ -1,0 +1,14 @@
+## Interface: 120107
+## Title: |cFFFF9900E|r|cFF00E5FFZ|r |cFF9A9F9D|||r |cFFDD88FE自动修理|r
+## Category: EZ
+## IconTexture: Interface\Icons\Trade_BlackSmithing
+## Notes: Automatically repairs equipment at merchants. Optionally use guild funds first and report repair costs.
+## Notes-zhCN: 在商人处自动修理装备，可优先使用公会资金并显示修理花费。
+## Notes-zhTW: 在商人處自動修理裝備，可優先使用公會資金並顯示修理花費。
+## Author: liantian-cn
+## Version: 20261220
+## SavedVariables: EZRepairDB
+## LoadSavedVariablesFirst: 1
+
+Core\Settings.lua
+Core\Repair.lua
